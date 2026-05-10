@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Phishing Detector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" type="text/css" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="shield-wrap">
+        <svg class="shield-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L3 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6L12 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="#e0f2fe"/>
+        </svg>
+      </div>
+      <div class="title-group">
+        <h1>PHISH<span class="accent">GUARD</span></h1>
+        <p class="subtitle">Threat Detection Engine</p>
+      </div>
+    </header>
+
+    <div class="url-panel">
+      <span class="panel-label">ACTIVE TARGET</span>
+      <p id="current-url" class="url-text">Awaiting target URL...</p>
+    </div>
+
+    <button id="check-btn">
+      <svg id="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+      </svg>
+      <span class="btn-loader" id="btn-loader">
+        <svg class="spin-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <path d="M12 2a10 10 0 0 1 10 10"/>
+        </svg>
+      </span>
+      <span class="btn-text">Scan URL</span>
+    </button>
+
+    <div id="result" class="result-panel" data-state="idle">
+      <div class="result-icon-wrap">
+        <svg id="icon-idle" class="ricon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>
+        <svg id="icon-safe" class="ricon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L3 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6L12 2z"/><path d="M9 12l2 2 4-4"/></svg>
+        <svg id="icon-danger" class="ricon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <svg id="icon-error" class="ricon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+      </div>
+      <p id="result-text" class="result-text">Ready to Scan</p>
+      <p id="result-sub" class="result-sub">Run a scan to analyze the current URL</p>
+      <div class="threat-bar"><div class="threat-fill" id="threat-fill"></div></div>
+    </div>
+
+    <footer>
+      <p class="project-info">Mujaheed Bashir &bull; Sandip University &bull; B.Tech Cybersecurity</p>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+url,label
+google.com,legitimate
+facebook.com,legitimate
+paypal-secure.com-login.net,phishing
+amazon-support-team.org/update,phishing
+youtube.com,legitimate
+myuniversity.edu/portal,legitimate
+badsite.com/login-free/access,phishing
+microsoft.support.info,phishing
