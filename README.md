@@ -1,55 +1,91 @@
-# 🛡️ Cloud-Based Phishing URL Detector
-
-An end-to-end machine learning application that detects malicious phishing links in real-time. This project features a custom-trained machine learning model deployed as a serverless cloud API, integrated directly with a browser extension to protect users as they navigate the web.
-
-## 🏗️ System Architecture
-
-This project was developed in four distinct phases, resulting in a highly scalable architecture:
-
-1. [cite_start]**The Machine Learning Model**: The core engine is a `RandomForestClassifier` trained to evaluate URLs based on extracted features (such as URL length, presence of '@', and domain age)[cite: 18, 21]. [cite_start]The model was trained and validated locally before deployment[cite: 1, 4].
-2. [cite_start]**Serverless Cloud API**: The backend operates completely independently of the frontend[cite: 44]. [cite_start]The application and its dependencies are containerized using Docker[cite: 45, 46]. [cite_start]The Docker image is hosted on Amazon ECR, while the trained `.pkl` model file is stored securely in an Amazon S3 bucket[cite: 54, 56]. [cite_start]An AWS Lambda function fetches the model and performs the prediction, exposed to the web via Amazon API Gateway as a RESTful `POST` endpoint[cite: 58, 66, 67].
-3. [cite_start]**Browser Extension Frontend**: A custom Chrome extension monitors browser activity in the background[cite: 75, 80]. [cite_start]When a user navigates to a new webpage, the extension captures the URL and sends a request to the AWS API Gateway[cite: 82, 83]. [cite_start]If a phishing threat is detected, the extension alerts the user in real-time[cite: 84, 85].
-
-## 🛠️ Tech Stack
-
-* **Machine Learning**: Python, Pandas, Scikit-Learn, Jupyter Notebook
-* **Local Testing**: Streamlit
-* **Cloud Infrastructure (AWS)**: S3, ECR, Lambda, API Gateway
-* **Deployment**: Docker
-* **Frontend**: HTML, JavaScript, Chrome Extensions API
-
-## 🚀 How to Run Locally
-
-[cite_start]If you want to test the machine learning model and feature extraction without the cloud infrastructure, you can run the local Streamlit application[cite: 26, 27].
-
-1. Clone the repository:
-   ```bash
-   git clone [https://github.com/Mujaheed24/phishing-detector.git](https://github.com/Mujaheed24/phishing-detector.git)
-   cd phishing-detector
-    
-2. Create and activate a virtual environment
-     ```bash
-    python -m venv venv
-    source venv/bin/activate  # On Windows use: venv\Scripts\activate
-
-3. Install the required dependencies:
-    ```bash
-      pip install -r requirements.txt
-
-4. Run the local testing interface:
-   ```bash
-   streamlit run app.py
-   
-## 🧩 Installing the Browser Extension
-To test the frontend UI in your browser:  
-
-Open Google Chrome and navigate to chrome://extensions.  
-
-Toggle Developer mode on in the top right corner.  
-
-Click Load unpacked and select the browser-extension folder located in this repository.  
-
-The extension icon will now appear in your browser toolbar, ready to evaluate URLs!
-
-🔮 Future Improvements (MLOps)
-Future iterations of this project could include a continuous retraining pipeline. By utilizing AWS Step Functions or SageMaker Pipelines, the model could automatically retrain and update the S3 bucket whenever new phishing dataset batches become available
+# Cloud-Based Phishing URL Detector
+ 
+An end-to-end machine learning application that detects phishing URLs in real time. A custom-trained model runs as a serverless cloud API on AWS, and a Chrome extension checks each page you visit and alerts you when a URL looks malicious.
+ 
+![Architecture diagram](An%20Architecture%20Diagram.png)
+ 
+**Demo video:** [demo.mp4](demo.mp4)
+ 
+## Results
+ 
+The model was trained and evaluated on [TODO: dataset name and source, e.g. "the Kaggle Phishing Website URL dataset"] ([TODO: number] URLs, [TODO: split, e.g. 80/20 train/test]).
+ 
+| Metric    | Score |
+|-----------|-------|
+| Accuracy  | [TODO] |
+| Precision | [TODO] |
+| Recall    | [TODO] |
+| F1-score  | [TODO] |
+ 
+Take these numbers from `RandomForestClassifier.ipynb`. Add the confusion matrix too if you have it.
+ 
+## How It Works
+ 
+1. **Machine learning model.** A `RandomForestClassifier` scores each URL using extracted features (for example URL length, presence of `@`, and domain age). It was trained and validated locally in `RandomForestClassifier.ipynb` before deployment.
+2. **Serverless cloud API.** The app and its dependencies are packaged with Docker. The image is stored in Amazon ECR and the trained `.pkl` model file is stored in an Amazon S3 bucket. An AWS Lambda function loads the model and returns a prediction, exposed through Amazon API Gateway as a REST `POST` endpoint.
+3. **Browser extension.** A Chrome extension watches navigation in the background, sends each new URL to the API, and alerts the user if the URL is classified as phishing.
+ 
+## Tech Stack
+ 
+| Area | Tools |
+|------|-------|
+| Machine learning | Python, Pandas, scikit-learn, Jupyter Notebook |
+| Local testing | Streamlit |
+| Cloud (AWS) | S3, ECR, Lambda, API Gateway |
+| Packaging | Docker |
+| Frontend | HTML, JavaScript, Chrome Extensions API |
+ 
+## Repository Structure
+ 
+```
+phishing-detector/
+├── browser-extension/            Chrome extension (load unpacked)
+├── app.py                        Streamlit app for local testing
+├── RandomForestClassifier.ipynb  Model training and evaluation
+├── urldata.csv                   Training dataset
+├── my_test_data.csv              Test data
+├── Dockerfile                    Container image for the API
+├── buildspec.yml                 [TODO: one line on what this is used for]
+├── requirements.txt              Python dependencies
+├── An Architecture Diagram.png   System architecture
+└── demo.mp4                      Demo recording
+```
+ 
+## Run Locally
+ 
+Test the model and feature extraction without any cloud setup:
+ 
+```bash
+git clone https://github.com/Mujaheed24/phishing-detector.git
+cd phishing-detector
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+ 
+## Install the Browser Extension
+ 
+1. Open Chrome and go to `chrome://extensions`.
+2. Turn on **Developer mode** (top right).
+3. Click **Load unpacked** and select the `browser-extension` folder.
+4. The extension icon appears in your toolbar and starts checking pages.
+ 
+To use your own backend, change the API URL in [TODO: file name, e.g. `browser-extension/background.js`] to your API Gateway endpoint.
+ 
+## Security and Privacy Considerations
+ 
+- **Data sent to the cloud.** The extension sends the URL of each page you visit to the API. Do not use it on sensitive browsing without understanding this, and the endpoint should be treated as handling private data.
+- **API protection.** [TODO: state what you actually have, e.g. API key, CORS restrictions, throttling and rate limits, input validation. If none of these are in place yet, say so and list them under Future Improvements.]
+- **Model limits.** The model uses URL-based features only. It can produce false positives and false negatives and does not inspect page content, so it should supplement, not replace, other defences.
+ 
+## Future Improvements
+ 
+- Add authentication and rate limiting to the API.
+- Add page-content and TLS-certificate features.
+- Build a continuous retraining pipeline (MLOps), for example with AWS Step Functions or SageMaker Pipelines, so the model in S3 updates automatically when new phishing datasets are available.
+ 
+## License
+ 
+[TODO: add a LICENSE file (MIT is common) and name it here.]
+ 
