@@ -41,3 +41,6 @@ Please open a private security advisory on this repository (Security tab, "Repor
 - `ftp://` URL: `400` from Lambda (`'url' must be an http or https URL`).
 - Valid request with key: `200` with `prediction`, `probability`, `threshold`.
 - Local tests: handler tests include a tampered model (refused, `503`) and a missing hash (refused, `503`).
+
+## Lessons learned
+On 2026-12-10 the CI secrets scan (gitleaks) caught an API Gateway key committed in `browser-extension/config.js`. I rotated the key (new key created, old key deleted, verified old key returns 403), replaced the committed value with a placeholder, and now keep the real key in an untracked local edit. The key is an abuse limiter that ships inside the public extension by design, but it should not be in git history either.

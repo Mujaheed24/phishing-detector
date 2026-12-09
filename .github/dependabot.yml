@@ -3,6 +3,13 @@ updates:
   - package-ecosystem: pip
     directory: "/"
     schedule: { interval: weekly }
+    ignore:
+      # The model was pickled with these exact versions; bump them only together with retraining.
+      - dependency-name: "scikit-learn"
+      - dependency-name: "numpy"
+      - dependency-name: "scipy"
+      - dependency-name: "joblib"
+      - dependency-name: "threadpoolctl"
   - package-ecosystem: github-actions
     directory: "/"
     schedule: { interval: weekly }
