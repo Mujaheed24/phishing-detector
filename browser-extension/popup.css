@@ -12,8 +12,8 @@
   --danger: #ef4444;
   --danger-bg: #fef2f2;
   --warn: #f59e0b;
-  --font-ui: 'Inter', sans-serif;
-  --font-mono: 'Share Tech Mono', monospace;
+  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, Consolas, 'Courier New', monospace;
   --radius: 12px;
   --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
 }

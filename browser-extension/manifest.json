@@ -1,23 +1,16 @@
 {
   "manifest_version": 3,
   "name": "Phishing Detector",
-  "version": "1.0",
-  "description": "Detects phishing websites using a machine learning model.",
-  "permissions": [
-    "activeTab"
-  ],
+  "version": "1.1",
+  "description": "Checks the current page's URL against a machine-learning phishing model when you click Scan.",
+  "permissions": ["activeTab"],
   "host_permissions": ["https://iaxv28b9zh.execute-api.us-east-1.amazonaws.com/*"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
   "action": {
     "default_popup": "popup.html",
-    "default_icon": {
-      "16": "images/icon16.png",
-      "48": "images/icon48.png",
-      "128": "images/icon128.png"
-    }
+    "default_icon": { "16": "images/icon16.png", "48": "images/icon48.png", "128": "images/icon128.png" }
   },
-  "icons": {
-    "16": "images/icon16.png",
-    "48": "images/icon48.png",
-    "128": "images/icon128.png"
-  }
+  "icons": { "16": "images/icon16.png", "48": "images/icon48.png", "128": "images/icon128.png" }
 }

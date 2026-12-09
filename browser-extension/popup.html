@@ -2,9 +2,6 @@
 <html>
 <head>
   <title>Phishing Detector</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" type="text/css" href="popup.css">
 </head>
 <body>
@@ -22,7 +19,7 @@
     </header>
 
     <div class="url-panel">
-      <span class="panel-label">ACTIVE TARGET</span>
+      <span class="panel-label">SENT ON SCAN</span>
       <p id="current-url" class="url-text">Awaiting target URL...</p>
     </div>
 
@@ -54,6 +51,8 @@
       <p class="project-info">Mujaheed Bashir &bull; Sandip University &bull; B.Tech Cybersecurity</p>
     </footer>
   </div>
+  <script src="config.js"></script>
+  <script src="sanitize.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

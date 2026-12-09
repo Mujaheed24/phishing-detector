@@ -1,0 +1,17 @@
+flowchart TB
+  subgraph RUN["Runtime: one request per scan, only when the user clicks"]
+    direction LR
+    Ext["Chrome extension<br/>sends host + path only"] -->|"HTTPS POST + API key"| GW["API Gateway<br/>key, quota, throttle,<br/>JSON schema check"]
+    GW --> L["AWS Lambda container<br/>max 5 concurrent<br/>never fetches the URL"]
+  end
+  S3[("Amazon S3 bucket<br/>private, versioned, encrypted<br/>model file and build source")]
+  subgraph BUILD["Build and deploy"]
+    direction LR
+    Dev["Developer"] -->|"source zip"| CB["AWS CodeBuild<br/>pytest, docker build"]
+    CB -->|"push image"| ECR["Amazon ECR<br/>scan on push"]
+  end
+  L -->|"GetObject, one key only<br/>SHA-256 checked before load"| S3
+  Dev -->|"upload"| S3
+  S3 -->|"source"| CB
+  ECR -.->|"image"| L
+  L -.->|"logs, alarms"| CW["CloudWatch"]
