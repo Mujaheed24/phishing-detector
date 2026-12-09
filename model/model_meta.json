@@ -1,0 +1,23 @@
+{
+  "threshold": 0.6519341757959677,
+  "feature_order": [
+    "url_length",
+    "host_length",
+    "path_length",
+    "query_length",
+    "has_at_symbol",
+    "subdomain_count",
+    "count_hyphens",
+    "count_digits",
+    "digit_ratio",
+    "count_dots",
+    "count_slashes",
+    "count_special",
+    "has_ip_address",
+    "host_entropy",
+    "keyword_count",
+    "percent_encoded"
+  ],
+  "sklearn_version": "1.9.1",
+  "model_sha256": "14373c34c8a0bf8ff8f6cd5bcf2b8a2f2b8c0987fdda650a1334d732c8d2c911"
+}

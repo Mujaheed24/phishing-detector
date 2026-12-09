@@ -1,5 +1,13 @@
 venv/
+.venv/
+.env
+.env.*
+*.pem
 .ipynb_checkpoints/
-*.pkl
-*.xlsx
 __pycache__/
+.pytest_cache/
+*.pkl
+*.joblib
+*.xlsx
+scratch/
+.aws/

@@ -1,0 +1,88 @@
+{
+  "dataset": {
+    "rows": 423475,
+    "train": 340127,
+    "test": 83348,
+    "phishing": 100756,
+    "legitimate": 322719,
+    "tranco_extra_rows": 60000,
+    "split": "GroupShuffleSplit by registrable domain, 80/20, seed 42"
+  },
+  "model_comparison": {
+    "RandomForest": {
+      "accuracy": 0.8867159379949129,
+      "precision": 0.8224523224523225,
+      "recall": 0.6869442001368122,
+      "f1": 0.748615548455804,
+      "roc_auc": 0.9272748896980685
+    },
+    "LogisticRegression": {
+      "accuracy": 0.8230671401833277,
+      "precision": 0.7881689005341127,
+      "recall": 0.38214599824098505,
+      "f1": 0.5147257231234986,
+      "roc_auc": 0.8092342332093878
+    },
+    "GradientBoosting": {
+      "accuracy": 0.8827446369438978,
+      "precision": 0.817733404647293,
+      "recall": 0.6723346037330207,
+      "f1": 0.7379400959965677,
+      "roc_auc": 0.9252675525619932
+    }
+  },
+  "final_model_test": {
+    "accuracy": 0.8736022460047032,
+    "precision": 0.9024232109571279,
+    "recall": 0.5440730968435454,
+    "f1": 0.6788599298887364,
+    "roc_auc": 0.9272748896980685,
+    "false_positive_rate": 0.01914697369676537,
+    "fpr_urldata_legit": 0.02186500225715912,
+    "fpr_tranco_legit": 0.007542110114807676
+  },
+  "heldout_tranco_top1000": {
+    "n": 1000,
+    "fpr_homepage": 0.0,
+    "fpr_login_path": 0.0,
+    "fpr_search_url": 0.0,
+    "fpr_homepage_at_0.5": 0.0
+  },
+  "cross_validation_grouped_5fold": {
+    "accuracy": {
+      "mean": 0.8747009858905483,
+      "std": 0.0011923950703718864
+    },
+    "precision": {
+      "mean": 0.8917681819729351,
+      "std": 0.01664466725665618
+    },
+    "recall": {
+      "mean": 0.5386325419444098,
+      "std": 0.006753378615613316
+    },
+    "f1": {
+      "mean": 0.6715383323357085,
+      "std": 0.007437640403346001
+    }
+  },
+  "feature_importance": {
+    "count_dots": 0.1498,
+    "count_slashes": 0.1295,
+    "path_length": 0.1176,
+    "count_digits": 0.1129,
+    "digit_ratio": 0.0867,
+    "keyword_count": 0.0773,
+    "count_hyphens": 0.0622,
+    "url_length": 0.0567,
+    "host_length": 0.0483,
+    "host_entropy": 0.0471,
+    "count_special": 0.032,
+    "subdomain_count": 0.0289,
+    "query_length": 0.0232,
+    "has_ip_address": 0.015,
+    "has_at_symbol": 0.0089,
+    "percent_encoded": 0.0039
+  },
+  "threshold": 0.6519341757959677
+}

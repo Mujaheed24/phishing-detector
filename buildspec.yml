@@ -1,17 +1,27 @@
 version: 0.2
-
+# AWS CodeBuild: test, build the Lambda container image, push to ECR.
+# Set these as CodeBuild environment variables (not hard-coded):
+#   AWS_ACCOUNT_ID, AWS_DEFAULT_REGION (e.g. ap-south-1), IMAGE_REPO_NAME (e.g. phishing-detector)
+# Privileged mode must be enabled on the CodeBuild project (needed for docker build).
+env:
+  variables:
+    IMAGE_REPO_NAME: phishing-detector
 phases:
+  install:
+    runtime-versions:
+      python: 3.12
+    commands:
+      - pip install -r requirements-dev.txt
   pre_build:
     commands:
-      - echo Logging in to Amazon ECR...
-      - aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 207837000750.dkr.ecr.ap-south-1.amazonaws.com
+      - python -m pytest -q
+      - REGISTRY=$AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com
+      - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $REGISTRY
+      - IMAGE_TAG=$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | cut -c1-7)
   build:
     commands:
-      - echo Build started on `date`
-      - echo Building the Docker image...
-      - docker build -t 207837000750.dkr.ecr.ap-south-1.amazonaws.com/phishing-detector:latest .
+      - docker build -t $REGISTRY/$IMAGE_REPO_NAME:$IMAGE_TAG -t $REGISTRY/$IMAGE_REPO_NAME:latest .
   post_build:
     commands:
-      - echo Build completed on `date`
-      - echo Pushing the Docker image...
-      - docker push 207837000750.dkr.ecr.ap-south-1.amazonaws.com/phishing-detector:latest
+      - docker push $REGISTRY/$IMAGE_REPO_NAME:$IMAGE_TAG
+      - docker push $REGISTRY/$IMAGE_REPO_NAME:latest

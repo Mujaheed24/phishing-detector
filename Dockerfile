@@ -1,17 +1,12 @@
-# 1. Use the official AWS base image for Python 3.9 Lambda functions
-FROM public.ecr.aws/lambda/python:3.9
+# Official AWS Lambda base image, x86_64 (matches the deployed function's architecture).
+FROM public.ecr.aws/lambda/python:3.12
 
-# 2. Set the working directory inside the container
-WORKDIR ${LAMBDA_TASK_ROOT}
+COPY requirements.txt ${LAMBDA_TASK_ROOT}/
+RUN pip install --no-cache-dir -r ${LAMBDA_TASK_ROOT}/requirements.txt
 
-# 3. Copy the requirements file and install dependencies
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# Code only. The model is NOT baked into the image: it is downloaded from S3 and its
+# SHA-256 is verified against the MODEL_SHA256 environment variable.
+COPY phishing_detector ${LAMBDA_TASK_ROOT}/phishing_detector
+COPY app.py ${LAMBDA_TASK_ROOT}/
 
-# 4. Copy your application files into the container
-COPY app.py .
-COPY phishing_model.pkl .
-
-# 5. Set the command to run your handler function
-# This tells Lambda to execute the "handler" function in the "app.py" file.
-CMD [ "app.handler" ]
+CMD ["app.handler"]
