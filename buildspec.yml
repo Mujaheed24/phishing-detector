@@ -1,8 +1,7 @@
 version: 0.2
 # AWS CodeBuild: test, build the Lambda container image, push to ECR.
-# Set these as CodeBuild environment variables (not hard-coded):
-#   AWS_ACCOUNT_ID, AWS_DEFAULT_REGION (e.g. ap-south-1), IMAGE_REPO_NAME (e.g. phishing-detector)
-# Privileged mode must be enabled on the CodeBuild project (needed for docker build).
+# CodeBuild project environment variables: AWS_ACCOUNT_ID (AWS_DEFAULT_REGION is set automatically).
+# Privileged mode must be enabled on the project (needed for docker build).
 env:
   variables:
     IMAGE_REPO_NAME: phishing-detector
@@ -17,7 +16,9 @@ phases:
       - python -m pytest -q
       - REGISTRY=$AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com
       - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $REGISTRY
-      - IMAGE_TAG=$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | cut -c1-7)
+      - IMAGE_TAG=$(echo "$CODEBUILD_RESOLVED_SOURCE_VERSION" | cut -c1-7)
+      - if [ -z "$IMAGE_TAG" ]; then IMAGE_TAG="build-$CODEBUILD_BUILD_NUMBER"; fi
+      - echo "Image tag is $IMAGE_TAG"
   build:
     commands:
       - docker build -t $REGISTRY/$IMAGE_REPO_NAME:$IMAGE_TAG -t $REGISTRY/$IMAGE_REPO_NAME:latest .
