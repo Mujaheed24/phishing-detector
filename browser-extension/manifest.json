@@ -6,6 +6,7 @@
   "permissions": [
     "activeTab"
   ],
+  "host_permissions": ["https://iaxv28b9zh.execute-api.us-east-1.amazonaws.com/*"],
   "action": {
     "default_popup": "popup.html",
     "default_icon": {

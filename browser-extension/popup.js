@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const resultPanel = document.getElementById('result');
   const urlDisplay  = document.getElementById('current-url');
   const invokeUrl   = 'https://iaxv28b9zh.execute-api.us-east-1.amazonaws.com/prod/predict';
+  const API_KEY = 'fbqIdZFa0m6wes8NBdEB2BZ1vGyMAEBQatsuMLc0';
   let currentUrl    = '';
 
   if (!checkButton) { console.error("Button not found"); return; }
@@ -42,7 +43,7 @@ document.addEventListener('DOMContentLoaded', function () {
     try {
       const response = await fetch(invokeUrl, {
         method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'x-api-key': API_KEY },
         body:    JSON.stringify({ url })
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
