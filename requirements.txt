@@ -1,6 +1,6 @@
 # Runtime (Lambda image). Versions must match the ones used by scripts/train.py to save the model.
 scikit-learn==1.9.1
-numpy==2.5.3
+numpy==2.5.5
 scipy==1.18.1
 joblib==1.6.0
 threadpoolctl==3.8.0
