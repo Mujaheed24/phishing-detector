@@ -10,7 +10,7 @@ A machine-learning phishing URL checker. A scikit-learn model runs as a hardened
 
 ## Results
 
-Dataset: `urldata.csv`, 450,176 labelled URLs (345,738 legitimate, 104,438 phishing). **Source and licence: TODO, add where this file came from.** An extra 60,000 popular-site homepages from the [Tranco list](https://tranco-list.eu) (ranks 1,001 to 61,000) were added as legitimate examples, because the dataset has almost no short, homepage-style URLs.
+Dataset: `urldata.csv`, 450,176 labelled URLs (345,738 legitimate, 104,438 phishing). An extra 60,000 popular-site homepages from the [Tranco list](https://tranco-list.eu) (ranks 1,001 to 61,000) were added as legitimate examples, because the dataset has almost no short, homepage-style URLs.
 
 Evaluation design (all in [`scripts/train.py`](scripts/train.py), fixed seed 42):
 - **Split by registrable domain** (`GroupShuffleSplit`), so no site appears in both train and test. A plain random split overstates accuracy.
